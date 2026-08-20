@@ -1,0 +1,6 @@
+{
+  "name": "CheckIn - QR Attendance System",
+  "description": "A real, anti-fraud QR-based attendance tracking system with rotating HMAC-signed tokens, student camera scanner, live lecturer dashboard, and CSV export.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

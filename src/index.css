@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #1C2333;
+    --paper: #F1F4F6;
+    --chalkboard: #161B26;
+    --stamp-present: #1F7A5C;
+    --stamp-absent: #B3402A;
+    --gate-amber: #E8A33D;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Big Shoulders Display', 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono, code, .font-utility {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+/* Rubber Stamp Styling */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  border: 2px solid currentColor;
+  transform: rotate(-2.5deg);
+  user-select: none;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.stamp-present {
+  color: #1F7A5C;
+  border-color: #1F7A5C;
+  background-color: rgba(31, 122, 92, 0.08);
+}
+
+.stamp-absent {
+  color: #B3402A;
+  border-color: #B3402A;
+  background-color: rgba(179, 64, 42, 0.08);
+}
+
+.stamp-late {
+  color: #E8A33D;
+  border-color: #E8A33D;
+  background-color: rgba(232, 163, 61, 0.08);
+}
+
+/* Ticket Perforated Divider & Notches */
+.ticket-tear-line {
+  position: relative;
+  border-left: 2px dashed #323D51;
+}
+
+.ticket-notch-top {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #0F131C;
+}
+
+.ticket-notch-bottom {
+  position: absolute;
+  bottom: -12px;
+  left: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #0F131C;
+}
+
+/* QR Amber Pulse Keyframe on token generation */
+@keyframes qrRegenPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 163, 61, 0.7);
+    border-color: #E8A33D;
+  }
+  50% {
+    box-shadow: 0 0 28px 8px rgba(232, 163, 61, 0.45);
+    border-color: #E8A33D;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 163, 61, 0);
+    border-color: #2D3748;
+  }
+}
+
+.animate-qr-pulse {
+  animation: qrRegenPulse 1.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-qr-pulse {
+    animation: none !important;
+  }
+}
+
+/* Ledger hairline borders */
+.ledger-hairline {
+  border-color: #E2E8F0;
+}
+
+/* Scan beam vertical oscillation animation */
+@keyframes scanBeam {
+  0% {
+    top: 10%;
+    opacity: 0.85;
+  }
+  50% {
+    top: 85%;
+    opacity: 1;
+  }
+  100% {
+    top: 10%;
+    opacity: 0.85;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-beam {
+    animation: none !important;
+    top: 50% !important;
+  }
+}
+
